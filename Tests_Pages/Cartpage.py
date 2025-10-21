@@ -5,8 +5,9 @@ class CartPage:
     def __init__(self, driver):
         self.driver = driver
 
-    LAPTOPUN_SEBET_TEXTI = (By.XPATH, "//td/a[text()='14.1-inch Laptop']")
+    LAPTOP_PRODUCT_NAME = (By.XPATH, "//td/a[text()='14.1-inch Laptop']")
 
-    def urunun_sebetde_oldugunu_dogrulama(self):
-        mesaaj = self.driver.find_element(*CartPage.LAPTOPUN_SEBET_TEXTI).text
-        return mesaaj
+    def verify_product_in_cart(self):
+        message = self.driver.find_element(
+            *CartPage.LAPTOP_PRODUCT_NAME).text
+        return message

@@ -3,10 +3,10 @@ from Tests_Pages.GiftCardHomepage import GiftCardHome
 
 
 @pytest.mark.usefixtures("test_setup")
-class TestUstTaraf:
-    def test_ust_taraflarin_gorunduyunu_dogrula(self):
-        urunler = ["BOOKS", "COMPUTERS", "ELECTRONICS",
-                   "APPAREL & SHOES", "DIGITAL DOWNLOADS", "JEWELRY", "GIFT CARDS"]
-        anasehife = GiftCardHome(self.driver)
-        mesaj = anasehife.ust_taraf_sekmeler()
-        assert urunler == mesaj
+class TestTopSections:
+    def test_verify_top_sections_are_visible(self):
+        items = ["BOOKS", "COMPUTERS", "ELECTRONICS",
+                 "APPAREL & SHOES", "DIGITAL DOWNLOADS", "JEWELRY", "GIFT CARDS"]
+        homepage = GiftCardHome(self.driver)
+        message = homepage.top_sections()
+        assert items == message

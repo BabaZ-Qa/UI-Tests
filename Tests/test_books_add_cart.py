@@ -1,7 +1,5 @@
 import pytest
 from Tests_Pages.Homepage import Homepage
-from Tests_Pages.Laptop_cart_page import LaptopCartpage
-from Tests_Pages.GiftCardPrice import GiftCardPrice
 
 
 @pytest.mark.usefixtures("test_setup")
@@ -11,13 +9,13 @@ class TestBooksAddCart:
     def class_setup(self):
         self.homepage = Homepage(self.driver)
 
-    def test_books_add_cart(self):
-        books_urununu_secme = self.homepage.books_linkine_tikla()
+    def test_books_add_to_cart(self):
+        books_link = self.homepage.click_books_link()
 
-        books_cart_page = books_urununu_secme.fiction_books_urunune_tikla()
+        books_cart_page = books_link.click_fiction_books_item()
 
-        books_cart_page.books_urunun_sayisini_artirmayi_dogrula()
-        books_cart_page.books_urununu_add_to_cart_et()
+        books_cart_page.increase_items_quantity_and_verify()
+        books_cart_page.click_add_to_cart_button()
 
-        message = books_cart_page.books_urunun_sebetde_oldugunu_dogrula()
+        message = books_cart_page.verify_product_in_cart()
         assert message == "The latest fiction book"
